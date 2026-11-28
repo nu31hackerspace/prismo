@@ -58,7 +58,15 @@ All capacitors are optional. The board has footprints for two electrolytic capac
 
 ![Step 3.2](step_32.jpg)
 
-## 4. Power and output connector
+## 4. PN532 module
+
+### Step 4.1
+
+Solder the male pins to the PN532 module.
+
+![Step 4.1](step_40.jpg)
+
+## 5. Power and output connector
 
 The `SIG` / `GND` / `+5V` header is used to connect an external power supply and an external relay or transistor:
 
@@ -72,14 +80,6 @@ You decide what to solder here, depending on how you connect the device: a JST c
 - The square pad is `+5V`.
 
 The header has two identical rows; the matching pins of both rows are connected together. The second row is there for special cases, for example when you need an extra `+5V` and `GND` to power a relay module. Using only one row is totally OK.
-
-## 5. PN532 module
-
-### Step 5.1
-
-Solder the male pins to the PN532 module.
-
-![Step 5.1](step_40.jpg)
 
 Congrats, you've finished the soldering part! Now you can visit our [web app](https://prismo.nu31.space/) to flash your board.
 
