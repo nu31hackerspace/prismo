@@ -1353,7 +1353,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "prismo:WS2812-D"
+		(symbol "prismo:WS2812B"
 			(pin_names
 				(offset 0.254)
 			)
@@ -1384,7 +1384,7 @@
 					(justify left top)
 				)
 			)
-			(property "Footprint" "prismo:LED_D5.0mm-2812-D-diagonal"
+			(property "Footprint" "prismo:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
 				(at 1.27 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1397,7 +1397,7 @@
 				)
 			)
 			(property "Datasheet" "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf"
-				(at 4.318 -15.494 0)
+				(at 2.54 -9.525 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1441,7 +1441,7 @@
 					)
 				)
 			)
-			(symbol "WS2812-D_0_0"
+			(symbol "WS2812B_0_0"
 				(text "RGB"
 					(at 2.286 -4.191 0)
 					(effects
@@ -1451,7 +1451,7 @@
 					)
 				)
 			)
-			(symbol "WS2812-D_0_1"
+			(symbol "WS2812B_0_1"
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -1548,11 +1548,11 @@
 					)
 				)
 			)
-			(symbol "WS2812-D_1_1"
-				(pin output line
-					(at 7.62 0 180)
+			(symbol "WS2812B_1_1"
+				(pin power_in line
+					(at 0 7.62 270)
 					(length 2.54)
-					(name "DOUT"
+					(name "VDD"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1567,10 +1567,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 7.62 270)
+				(pin output line
+					(at 7.62 0 180)
 					(length 2.54)
-					(name "VDD"
+					(name "DOUT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1588,7 +1588,7 @@
 				(pin power_in line
 					(at 0 -7.62 90)
 					(length 2.54)
-					(name "GND"
+					(name "VSS"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2038,7 +2038,7 @@
 		(uuid "707b0da1-3f9e-48f3-b1c7-7a2a249e089e")
 	)
 	(no_connect
-		(at 125.73 106.68)
+		(at 125.73 109.22)
 		(uuid "98411207-64d1-4011-a8f3-8ca2ac87a153")
 	)
 	(no_connect
@@ -2141,16 +2141,6 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 109.22) (xy 128.27 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2fdd073c-b735-440b-b566-32409b30741e")
-	)
-	(wire
-		(pts
 			(xy 217.17 106.68) (xy 226.06 106.68)
 		)
 		(stroke
@@ -2218,6 +2208,16 @@
 			(type default)
 		)
 		(uuid "49c40ab4-3f27-42e3-ac5e-cce0985f03aa")
+	)
+	(wire
+		(pts
+			(xy 128.27 106.68) (xy 128.27 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59d0507f-2aba-4ddf-a163-2bdace8e4fb2")
 	)
 	(wire
 		(pts
@@ -2381,13 +2381,13 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 109.22) (xy 125.73 109.22)
+			(xy 125.73 106.68) (xy 128.27 106.68)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c01af775-2d84-4938-8a78-469d96dc11f3")
+		(uuid "b9f9f309-202b-4fc5-87aa-271365b514bf")
 	)
 	(wire
 		(pts
@@ -2547,7 +2547,7 @@
 		)
 	)
 	(symbol
-		(lib_id "prismo:WS2812-D")
+		(lib_id "prismo:WS2812B")
 		(at 250.19 120.65 0)
 		(unit 1)
 		(body_style 1)
@@ -2578,7 +2578,7 @@
 				)
 			)
 		)
-		(property "Footprint" "prismo:LED_D5.0mm-2812-D-diagonal"
+		(property "Footprint" "prismo:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
 			(at 251.46 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -3311,7 +3311,7 @@
 		)
 	)
 	(symbol
-		(lib_id "prismo:WS2812-D")
+		(lib_id "prismo:WS2812B")
 		(at 226.06 120.65 0)
 		(unit 1)
 		(body_style 1)
@@ -3342,7 +3342,7 @@
 				)
 			)
 		)
-		(property "Footprint" "prismo:LED_D5.0mm-2812-D-diagonal"
+		(property "Footprint" "prismo:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
 			(at 227.33 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -3719,7 +3719,7 @@
 		)
 	)
 	(symbol
-		(lib_id "prismo:WS2812-D")
+		(lib_id "prismo:WS2812B")
 		(at 201.93 120.65 0)
 		(unit 1)
 		(body_style 1)
@@ -3750,7 +3750,7 @@
 				)
 			)
 		)
-		(property "Footprint" "prismo:LED_D5.0mm-2812-D-diagonal"
+		(property "Footprint" "prismo:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
 			(at 203.2 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -4583,7 +4583,7 @@
 		)
 	)
 	(symbol
-		(lib_id "prismo:WS2812-D")
+		(lib_id "prismo:WS2812B")
 		(at 177.8 120.65 0)
 		(unit 1)
 		(body_style 1)
@@ -4614,7 +4614,7 @@
 				)
 			)
 		)
-		(property "Footprint" "prismo:LED_D5.0mm-2812-D-diagonal"
+		(property "Footprint" "prismo:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
 			(at 179.07 128.27 0)
 			(hide yes)
 			(show_name no)
