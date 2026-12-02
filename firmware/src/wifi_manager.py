@@ -34,9 +34,18 @@ class WiFiManager:
         if self._wlan is None:
             gc.collect()
             self._wlan = network.WLAN(network.STA_IF)
-            self._wlan.active(True)
-            self._wlan.config(txpower=_TX_POWER_DBM)
+            self._activate_radio()
         return self._wlan
+
+    def _activate_radio(self):
+        self._wlan.active(True)
+        self._wlan.config(txpower=_TX_POWER_DBM)
+        # Modem sleep delays and drops frames on some APs, stalling MQTT for
+        # tens of seconds; the reader is mains powered, so keep the radio awake.
+        try:
+            self._wlan.config(pm=network.WLAN.PM_NONE)
+        except Exception as e:
+            health_log.write_warn("WiFi power save not disabled", error=str(e))
 
     def _status_safe(self):
         try:
@@ -172,8 +181,7 @@ class WiFiManager:
                 self._next_attempt_ms = utime.ticks_add(now, self._radio_settle_ms)
                 return False
             if not self._wlan.active():
-                self._wlan.active(True)
-                self._wlan.config(txpower=_TX_POWER_DBM)
+                self._activate_radio()
             ssid, password = config.get_wifi()
             self._wlan.connect(ssid, password)
             self._connecting = True
