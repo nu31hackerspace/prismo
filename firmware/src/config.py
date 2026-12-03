@@ -20,7 +20,9 @@ ENABLE_MQTT=True
 
 # Boot connection attempts before the device starts offline. Runtime
 # maintenance then keeps retrying WiFi and MQTT forever with capped backoff.
-WIFI_CONNECT_ATTEMPTS=10
+# The NFC reader only starts after this window (~2.2 s per WiFi attempt), so
+# keep it short: an offline boot must open the door from flash promptly.
+WIFI_CONNECT_ATTEMPTS=4
 MQTT_CONNECT_ATTEMPTS=10
 
 WIFI_SSID = ""
