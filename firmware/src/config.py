@@ -13,7 +13,7 @@ DEVICE_MODE_MACHINE = "machine"
 
 DEBUG=False
 QUICK_START=False
-MUTE_BUZZER=True
+MUTE_BUZZER=False
 # When False the device runs fully offline: no MQTT connect, maintain, or
 # command handling. Door scanning stays on the local cached allowlist.
 ENABLE_MQTT=True
