@@ -168,6 +168,11 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
+          # Full timestamped logs go into the uploaded artifact; the console
+          # tail below is eaten by cmd/sync payloads.
+          mkdir -p blackbox-e2e/test-results
+          (cd blackbox-e2e && docker compose $COMPOSE_FILES logs -t --no-color backend > test-results/backend.log 2>&1) || true
+          (cd blackbox-e2e && docker compose $COMPOSE_FILES logs -t --no-color mqtt > test-results/mqtt.log 2>&1) || true
           echo "--- backend logs ---"
           (cd blackbox-e2e && docker compose $COMPOSE_FILES logs --tail 300 backend) || true
           echo "--- client logs ---"
