@@ -5,7 +5,11 @@ from src import health_log
 import utime
 
 _STAT_CONNECTING = getattr(network, "STAT_CONNECTING", 1001)
-_TX_POWER_DBM = 20
+# The C3 Super Mini's LDO and chip antenna can't sustain full 20 dBm bursts
+# while the PN532 RF field is on: uplink frames are lost and MQTT stalls for
+# seconds in TCP retransmit backoff whenever a card is held. A lower TX power
+# cuts the current peaks; raise it only if a reader sits far from its AP.
+_TX_POWER_DBM = 8.5
 
 
 class WiFiManager:
