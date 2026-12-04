@@ -306,6 +306,19 @@ def write_event(level, msg, **kwargs):
     except Exception as e:
         print("[health_log] write_event error:", e)
 
+def write_debug(msg, **kwargs):
+    """Echo a high-frequency event to serial only, never to flash.
+
+    On the single-core ESP32-C3 every flash write suspends the WiFi and lwIP
+    tasks while it runs, and littlefs appends periodically trigger a sector
+    erase. Logging every card read to flash stalled MQTT uplink for seconds
+    while a card was held, so per-read chatter stays off the log file.
+    """
+    if kwargs:
+        console.write("[DEBUG] {} {}\n".format(msg, kwargs))
+    else:
+        console.write("[DEBUG] {}\n".format(msg))
+
 # Convenience shorthands
 def write_info(msg, **kw):  write_event("INFO",  msg, **kw)
 def write_warn(msg, **kw):  write_event("WARN",  msg, **kw)
