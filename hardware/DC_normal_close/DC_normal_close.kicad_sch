@@ -2998,6 +2998,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C474952"
+			(at 45.72 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "50000001-0001-4000-8000-000000000001")
 		)
@@ -3079,6 +3090,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C474952"
+			(at 187.96 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "50000002-0001-4000-8000-000000000002")
 		)
@@ -3150,6 +3172,17 @@
 			)
 		)
 		(property "Description" "Connection to Prismo Main Board (Pin 1=+5V, Pin 2=GND, Pin 3=SIG)"
+			(at 198.12 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C146243"
 			(at 198.12 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -3245,6 +3278,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C111887"
+			(at 114.3 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "50000004-0001-4000-8000-000000000004")
 		)
@@ -3319,6 +3363,17 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
+			(at 78.74 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C272892"
 			(at 78.74 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3410,6 +3465,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49215576"
+			(at 93.98 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "50000006-0001-4000-8000-000000000006")
 		)
@@ -3481,6 +3547,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 134.62 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C154503"
 			(at 134.62 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3572,6 +3649,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C272892"
+			(at 149.86 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "50000008-0001-4000-8000-000000000008")
 		)
@@ -3643,6 +3731,17 @@
 			)
 		)
 		(property "Description" "Pull-down resistor keeping SIG LOW when idle/floating"
+			(at 66.04 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2903232"
 			(at 66.04 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -3732,6 +3831,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C714002"
+			(at 78.74 144.78 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "50000010-0001-4000-8000-000000000010")
 		)
@@ -3803,6 +3913,17 @@
 			)
 		)
 		(property "Description" "MOSFET gate pull-up to +12V (normally ON)"
+			(at 101.6 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2903232"
 			(at 101.6 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -3919,6 +4040,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C713611"
+			(at 104.14 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "50000012-0001-4000-8000-000000000012")
 		)
@@ -3997,6 +4129,17 @@
 		)
 		(property "Description" "33A Id, 100V Vds, HEXFET N-Channel MOSFET, TO-220"
 			(at 132.08 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2566"
+			(at 137.16 136.525 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4102,6 +4245,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 154.94 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C402311"
 			(at 154.94 123.19 0)
 			(hide yes)
 			(show_name no)
