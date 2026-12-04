@@ -213,7 +213,7 @@ class PrismoMQTT:
             self._mark_disconnected()
 
     def publish_scan(self, uid, allowed, machine_active=None):
-        health_log.write_info("MQTT publish_scan call client ", client = self._client, user = self._user)
+        health_log.write_debug("MQTT publish_scan", user=self._user)
         if self._client is None or self._user is None:
             return
         topic = device_topic(self._user, SUBTOPIC_SCAN)
@@ -224,7 +224,7 @@ class PrismoMQTT:
         try:
             self._client.publish(topic, payload)
             self._consecutive_failures = 0
-            health_log.write_info("MQTT publish_scan publish")
+            health_log.write_debug("MQTT publish_scan sent")
         except Exception as e:
             health_log.write_warn("MQTT publish_scan failed", error=str(e))
             self._consecutive_failures += 1

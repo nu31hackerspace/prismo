@@ -77,5 +77,5 @@ def read_uid(nfc, timeout=500):
         return None
     uid_str = "".join("{:02x}".format(i) for i in uid)
     uid_hash = ubinascii.hexlify(uhashlib.sha256(uid_str).digest()).decode()
-    health_log.write_info("Card found", uid_hash=uid_hash)
+    health_log.write_debug("Card found", uid_hash=uid_hash)
     return uid_hash
