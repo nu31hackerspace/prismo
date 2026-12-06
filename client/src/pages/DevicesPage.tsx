@@ -14,7 +14,9 @@ const DevicesPage = observer(function DevicesPage() {
 
   const handleAddDevice = () => {
     const name = newName.trim();
-    if (!name) return;
+    // draft() needs the workspace from the first sync snapshot; until then
+    // the button is disabled, but guard anyway so a click can't throw.
+    if (!name || !store.ready) return;
 
     // Created locally first: draft() puts it straight into the store (the
     // card below renders immediately) and queues it to reach the backend.
@@ -52,7 +54,7 @@ const DevicesPage = observer(function DevicesPage() {
               onChange={(e) => setNewName(e.target.value)}
               className="w-64 rounded-xl border border-separator-secondary bg-fill-tertiary px-4 py-2 text-label-primary outline-none focus:border-accent-primary sm:w-80"
             />
-            <Button tag="device_add" variant="primary" size="md" icon="mdi:plus" onClick={handleAddDevice}>
+            <Button tag="device_add" variant="primary" size="md" icon="mdi:plus" onClick={handleAddDevice} disabled={loading}>
               Add Device
             </Button>
           </div>

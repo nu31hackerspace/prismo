@@ -52,12 +52,18 @@ export async function watchDeviceStatus(
     if (t !== topic) return;
     try {
       const data = JSON.parse(payload.toString()) as StatusPayload;
-      samples.push({
+      const sample: StatusSample = {
         receivedAt: Date.now(),
         online: !!data.online,
         uptimeS: data.uptime_s,
         keysChecksum: data.keys_checksum,
-      });
+      };
+      samples.push(sample);
+      // Device send time (uptime) vs receive time tells a device-side stall
+      // apart from a delayed link when a scan or heartbeat arrives late.
+      console.log(
+        `[status-watcher] heartbeat uptime_s=${sample.uptimeS} received=${new Date(sample.receivedAt).toISOString()} checksum=${sample.keysChecksum?.slice(0, 8)}`,
+      );
     } catch {
       // Ignore malformed payloads — the spec assertions will time out loudly.
     }
