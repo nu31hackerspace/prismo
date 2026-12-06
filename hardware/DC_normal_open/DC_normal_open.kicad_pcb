@@ -4265,7 +4265,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C714002"
+		(property "LCSC" "C714546"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
