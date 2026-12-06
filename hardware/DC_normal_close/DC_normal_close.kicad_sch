@@ -6,11 +6,11 @@
 	(paper "A4")
 	(title_block
 		(title "Prismo DC Normally-Closed Locker Controller")
-		(date "2026-11-30")
+		(date "2026-12-04")
 		(rev "1.0")
 		(company "nu31 hackerspace")
-		(comment 1 "12V Input -> L7805 5V Regulator for Main Board")
-		(comment 2 "Solid-State NC Locker Driver: SIG LOW = 12V ON (Closed), SIG HIGH = 12V OFF (Open)")
+		(comment 1 "7-30V Input -> 5V Buck Regulator (TSR 1-2450) for Main Board")
+		(comment 2 "Solid-State NC Locker Driver (IRLZ44N): SIG LOW = VIN ON (Closed), SIG HIGH = OFF (Open)")
 	)
 	(lib_symbols
 		(symbol "Connector:Screw_Terminal_01x02"
@@ -209,6 +209,162 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Converter_DCDC:TSR_1-2450"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -7.62 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TSR_1-2450"
+				(at -1.27 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.tracopower.com/products/tsr1.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "1A step-down regulator module, fixed 5V output voltage, 5-36V input voltage, -40°C to +85°C temperature range, TO-220 compatible LM78xx replacement"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "dc-dc traco buck"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Converter*DCDC*TRACO*TSR?1*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TSR_1-2450_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TSR_1-2450_1_1"
+				(pin power_in line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "Vin"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "Vout"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -807,10 +963,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Transistor_FET:IRF540N"
-			(pin_names
-				(hide yes)
-			)
+		(symbol "Transistor_FET:IRLZ44N"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -827,7 +980,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "IRF540N"
+			(property "Value" "IRLZ44N"
 				(at 5.08 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -851,7 +1004,7 @@
 					(justify left)
 				)
 			)
-			(property "Datasheet" "http://www.irf.com/product-info/datasheets/data/irf540n.pdf"
+			(property "Datasheet" "http://www.irf.com/product-info/datasheets/data/irlz44n.pdf"
 				(at 5.08 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -863,7 +1016,7 @@
 					(justify left)
 				)
 			)
-			(property "Description" "33A Id, 100V Vds, HEXFET N-Channel MOSFET, TO-220"
+			(property "Description" "47A Id, 55V Vds, 22mOhm Rds Single N-Channel HEXFET Power MOSFET, TO-220AB"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -874,7 +1027,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "HEXFET N-Channel MOSFET"
+			(property "ki_keywords" "N-Channel HEXFET MOSFET Logic-Level"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -896,7 +1049,7 @@
 					)
 				)
 			)
-			(symbol "IRF540N_0_1"
+			(symbol "IRLZ44N_0_1"
 				(polyline
 					(pts
 						(xy 0.254 1.905) (xy 0.254 -1.905)
@@ -1063,7 +1216,7 @@
 					)
 				)
 			)
-			(symbol "IRF540N_1_1"
+			(symbol "IRLZ44N_1_1"
 				(pin input line
 					(at -5.08 0 0)
 					(length 2.54)
@@ -1378,6 +1531,156 @@
 				)
 			)
 			(symbol "+5V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:+VDC"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+VDC"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+VDC\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+VDC_0_1"
+				(polyline
+					(pts
+						(xy -1.143 3.175) (xy 1.143 3.175)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 3.175)
+					(radius 1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.032) (xy 0 4.318)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+VDC_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -2327,7 +2630,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "12V Input & 5V Linear Regulator (Main Board Power)"
+	(text "7-30V Input & 5V Buck Regulator (Main Board Power)"
 		(exclude_from_sim no)
 		(at 45.72 43.18 0)
 		(effects
@@ -2339,7 +2642,7 @@
 		)
 		(uuid "10000001-0000-4000-8000-000000000001")
 	)
-	(text "Normally-Closed 12V Locker Driver (SIG LOW = 12V ON / Closed, SIG HIGH = 12V OFF / Open)"
+	(text "Normally-Closed 7-30V Locker Driver (SIG LOW = VIN ON / Closed, SIG HIGH = OFF / Open)"
 		(exclude_from_sim no)
 		(at 45.72 104.14 0)
 		(effects
@@ -2505,16 +2808,6 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 60.96) (xy 106.68 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30000009-0000-4000-8000-000000000009")
-	)
-	(wire
-		(pts
 			(xy 50.8 63.5) (xy 55.88 63.5)
 		)
 		(stroke
@@ -2582,16 +2875,6 @@
 			(type default)
 		)
 		(uuid "30000016-0000-4000-8000-000000000016")
-	)
-	(wire
-		(pts
-			(xy 121.92 60.96) (xy 134.62 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30000017-0000-4000-8000-000000000017")
 	)
 	(wire
 		(pts
@@ -2893,6 +3176,26 @@
 		)
 		(uuid "30000047-0000-4000-8000-000000000047")
 	)
+	(wire
+		(pts
+			(xy 93.98 60.96) (xy 104.14 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "392e640a-e32d-4101-9614-519e041fa0cc")
+	)
+	(wire
+		(pts
+			(xy 124.46 60.96) (xy 134.62 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c93acd05-c441-4d2b-ba6b-d8467718178e")
+	)
 	(label "SIG"
 		(at 172.72 66.04 0)
 		(effects
@@ -2955,7 +3258,7 @@
 				)
 			)
 		)
-		(property "Value" "12V_IN"
+		(property "Value" "VIN_7-30V"
 			(at 45.72 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3046,7 +3349,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "12V_LOCKER"
+		(property "Value" "LOCKER_OUT"
 			(at 190.5 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3212,8 +3515,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Linear:L7805")
-		(at 114.3 60.96 0)
+		(lib_id "Converter_DCDC:TSR_1-2450")
+		(at 114.3 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3223,7 +3526,7 @@
 		(dnp no)
 		(uuid "50000004-0000-4000-8000-000000000004")
 		(property "Reference" "U1"
-			(at 110.49 56.515 0)
+			(at 107.95 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3232,8 +3535,8 @@
 				)
 			)
 		)
-		(property "Value" "L7805"
-			(at 114.3 56.515 0)
+		(property "Value" "TSR 1-2450"
+			(at 116.84 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3243,8 +3546,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
-			(at 114.3 60.96 0)
+		(property "Footprint" "Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT"
+			(at 114.3 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3257,7 +3560,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.st.com/content/ccc/resource/technical/document/datasheet/41/4f/b3/b0/12/d4/47/88/CD00000444.pdf/files/CD00000444.pdf/jcr:content/translations/en.CD00000444.pdf"
-			(at 114.3 60.96 0)
+			(at 114.3 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3268,7 +3571,7 @@
 			)
 		)
 		(property "Description" "Positive 1.5A 35V Linear Regulator, Fixed Output 5V, TO-220"
-			(at 114.3 60.96 0)
+			(at 114.3 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3279,7 +3582,7 @@
 			)
 		)
 		(property "LCSC" "C111887"
-			(at 114.3 60.96 0)
+			(at 114.3 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3329,7 +3632,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100uF"
+		(property "Value" "100uF/50V"
 			(at 81.915 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3340,7 +3643,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "prismo:CP_Radial_D5.0mm_P2.00mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 			(at 78.74 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -4070,7 +4373,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_FET:IRF540N")
+		(lib_id "Transistor_FET:IRLZ44N")
 		(at 132.08 134.62 0)
 		(unit 1)
 		(body_style 1)
@@ -4091,7 +4394,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "IRF540N"
+		(property "Value" "IRLZ44N"
 			(at 138.43 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4282,7 +4585,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+12V")
+		(lib_id "power:+VDC")
 		(at 60.96 55.88 0)
 		(unit 1)
 		(body_style 1)
@@ -4303,8 +4606,8 @@
 				)
 			)
 		)
-		(property "Value" "+12V"
-			(at 60.96 52.07 0)
+		(property "Value" "+VDC"
+			(at 60.96 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5283,7 +5586,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+12V")
+		(lib_id "power:+5V")
 		(at 101.6 116.84 0)
 		(unit 1)
 		(body_style 1)
@@ -5304,7 +5607,7 @@
 				)
 			)
 		)
-		(property "Value" "+12V"
+		(property "Value" "+5V"
 			(at 101.6 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5437,7 +5740,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+12V")
+		(lib_id "power:+VDC")
 		(at 154.94 114.3 0)
 		(unit 1)
 		(body_style 1)
@@ -5458,8 +5761,8 @@
 				)
 			)
 		)
-		(property "Value" "+12V"
-			(at 154.94 110.49 0)
+		(property "Value" "+VDC"
+			(at 154.94 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
