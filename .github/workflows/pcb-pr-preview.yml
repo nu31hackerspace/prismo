@@ -3,7 +3,7 @@ name: PCB PR preview
 on:
   pull_request:
     paths:
-      - 'hardware/main/**'
+      - 'hardware/**'
       - '.github/workflows/pcb-pr-preview.yml'
       - '!**.md'
       - '!**.png'
@@ -30,107 +30,147 @@ jobs:
   render:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - board: main
+            dir: hardware/main
+            file: pcb
+          - board: DC_lock
+            dir: hardware/DC_lock
+            file: DC_lock
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      KIBOT_CONFIG: hardware/main/kibot.yaml
     steps:
       - name: Checkout PR head
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
+      - name: Detect board changes
+        id: changed
+        run: |
+          if git diff --quiet "${BASE_SHA}...HEAD" -- '${{ matrix.dir }}' hardware/libs "$KIBOT_CONFIG" .github/workflows/pcb-pr-preview.yml; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+          if git cat-file -e "${BASE_SHA}:${{ matrix.dir }}/${{ matrix.file }}.kicad_pcb" 2>/dev/null; then
+            echo "base_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "base_exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Render head PCB
+        if: steps.changed.outputs.run == 'true'
         uses: INTI-CMNB/KiBot@v2_dk10
         with:
-          config: hardware/main/kibot.yaml
-          dir: hardware/main/kibot_output_head
-          board: hardware/main/pcb.kicad_pcb
-          schema: hardware/main/pcb.kicad_sch
+          config: ${{ env.KIBOT_CONFIG }}
+          dir: ${{ matrix.dir }}/kibot_output_head
+          board: ${{ matrix.dir }}/${{ matrix.file }}.kicad_pcb
+          schema: ${{ matrix.dir }}/${{ matrix.file }}.kicad_sch
 
       - name: Stash head renders
+        if: steps.changed.outputs.run == 'true'
         run: |
           mkdir -p /tmp/renders
-          cp hardware/main/kibot_output_head/render/top/*.png /tmp/renders/top_head.png
-          cp hardware/main/kibot_output_head/render/bottom/*.png /tmp/renders/bottom_head.png
+          cp ${{ matrix.dir }}/kibot_output_head/render/top/*.png /tmp/renders/top_head.png
+          cp ${{ matrix.dir }}/kibot_output_head/render/bottom/*.png /tmp/renders/bottom_head.png
 
       - name: Check out base PCB files
+        if: steps.changed.outputs.run == 'true' && steps.changed.outputs.base_exists == 'true'
         run: |
-          git fetch --no-tags --depth=1 origin ${{ github.event.pull_request.base.sha }}
-          git checkout ${{ github.event.pull_request.base.sha }} -- hardware/main/
-          git checkout HEAD -- hardware/main/kibot.yaml
+          git checkout "$BASE_SHA" -- '${{ matrix.dir }}/' hardware/libs/
+          git checkout HEAD -- "$KIBOT_CONFIG"
 
       - name: Render base PCB
+        if: steps.changed.outputs.run == 'true' && steps.changed.outputs.base_exists == 'true'
         uses: INTI-CMNB/KiBot@v2_dk10
         with:
-          config: hardware/main/kibot.yaml
-          dir: hardware/main/kibot_output_base
-          board: hardware/main/pcb.kicad_pcb
-          schema: hardware/main/pcb.kicad_sch
+          config: ${{ env.KIBOT_CONFIG }}
+          dir: ${{ matrix.dir }}/kibot_output_base
+          board: ${{ matrix.dir }}/${{ matrix.file }}.kicad_pcb
+          schema: ${{ matrix.dir }}/${{ matrix.file }}.kicad_sch
 
       - name: Stash base renders
+        if: steps.changed.outputs.run == 'true' && steps.changed.outputs.base_exists == 'true'
         run: |
-          cp hardware/main/kibot_output_base/render/top/*.png /tmp/renders/top_base.png
-          cp hardware/main/kibot_output_base/render/bottom/*.png /tmp/renders/bottom_base.png
+          cp ${{ matrix.dir }}/kibot_output_base/render/top/*.png /tmp/renders/top_base.png
+          cp ${{ matrix.dir }}/kibot_output_base/render/bottom/*.png /tmp/renders/bottom_base.png
 
       - name: Publish renders to preview branch
-        id: publish
+        if: steps.changed.outputs.run == 'true'
         env:
+          BOARD: ${{ matrix.board }}
           PR_NUM: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           BRANCH=pcb-pr-previews
+          DEST="pr-${PR_NUM}/${HEAD_SHA}/${BOARD}"
           TARGET=$(mktemp -d)
           cd "$TARGET"
           git init -q -b "$BRANCH"
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
-          if git fetch --depth=1 origin "$BRANCH" 2>/dev/null; then
-            git reset --hard "origin/${BRANCH}"
-          fi
-          DEST="pr-${PR_NUM}/${HEAD_SHA}"
-          mkdir -p "$DEST"
-          cp /tmp/renders/top_base.png "${DEST}/top_base.png"
-          cp /tmp/renders/top_head.png "${DEST}/top_head.png"
-          cp /tmp/renders/bottom_base.png "${DEST}/bottom_base.png"
-          cp /tmp/renders/bottom_head.png "${DEST}/bottom_head.png"
-          git add "$DEST"
-          git commit -q -m "PCB preview for PR #${PR_NUM} @ ${HEAD_SHA}"
-          git push -q origin "$BRANCH"
-          echo "top_base_url=https://raw.githubusercontent.com/${REPO}/${BRANCH}/${DEST}/top_base.png" >> "$GITHUB_OUTPUT"
-          echo "top_head_url=https://raw.githubusercontent.com/${REPO}/${BRANCH}/${DEST}/top_head.png" >> "$GITHUB_OUTPUT"
-          echo "bottom_base_url=https://raw.githubusercontent.com/${REPO}/${BRANCH}/${DEST}/bottom_base.png" >> "$GITHUB_OUTPUT"
-          echo "bottom_head_url=https://raw.githubusercontent.com/${REPO}/${BRANCH}/${DEST}/bottom_head.png" >> "$GITHUB_OUTPUT"
+          for attempt in 1 2 3 4 5; do
+            if git fetch -q --depth=1 origin "$BRANCH" 2>/dev/null; then
+              git reset -q --hard "origin/${BRANCH}"
+            fi
+            mkdir -p "$DEST"
+            cp /tmp/renders/*.png "$DEST/"
+            git add "$DEST"
+            git commit -q -m "PCB preview ${BOARD} for PR #${PR_NUM} @ ${HEAD_SHA}"
+            git push -q origin "$BRANCH" && break
+            [ "$attempt" = 5 ] && exit 1
+            sleep $((attempt * 3))
+          done
+
+          URL="https://raw.githubusercontent.com/${REPO}/${BRANCH}/${DEST}"
+          img() { echo "<img src=\"${URL}/$1.png\" width=\"450\"/>"; }
+          {
+            echo "<!-- pcb-preview-bot:${BOARD} -->"
+            echo "## PCB preview: \`${BOARD}\`"
+            echo
+            if [ -f /tmp/renders/top_base.png ]; then
+              echo "Base (\`${BASE_REF}\` @ \`${BASE_SHA}\`) vs this PR (\`${HEAD_SHA}\`)."
+              for side in top bottom; do
+                echo
+                echo "### ${side^}"
+                echo
+                echo "| Base | This PR |"
+                echo "|---|---|"
+                echo "| $(img ${side}_base) | $(img ${side}_head) |"
+              done
+            else
+              echo "New board in this PR (\`${HEAD_SHA}\`)."
+              echo
+              echo "| Top | Bottom |"
+              echo "|---|---|"
+              echo "| $(img top_head) | $(img bottom_head) |"
+            fi
+          } > /tmp/comment.md
 
       - name: Find previous preview comment
+        if: steps.changed.outputs.run == 'true'
         uses: peter-evans/find-comment@v3
         id: fc
         with:
           issue-number: ${{ github.event.pull_request.number }}
           comment-author: 'github-actions[bot]'
-          body-includes: '<!-- pcb-preview-bot -->'
+          body-includes: '<!-- pcb-preview-bot:${{ matrix.board }} -->'
 
       - name: Post or update preview comment
+        if: steps.changed.outputs.run == 'true'
         uses: peter-evans/create-or-update-comment@v4
         with:
           comment-id: ${{ steps.fc.outputs.comment-id }}
           issue-number: ${{ github.event.pull_request.number }}
           edit-mode: replace
-          body: |
-            <!-- pcb-preview-bot -->
-            ## PCB preview
-
-            Base (`${{ github.event.pull_request.base.ref }}` @ `${{ github.event.pull_request.base.sha }}`) vs this PR (`${{ github.event.pull_request.head.sha }}`).
-
-            ### Front (top)
-
-            | Base | This PR |
-            |---|---|
-            | <img src="${{ steps.publish.outputs.top_base_url }}" width="450"/> | <img src="${{ steps.publish.outputs.top_head_url }}" width="450"/> |
-
-            ### Back (bottom)
-
-            | Base | This PR |
-            |---|---|
-            | <img src="${{ steps.publish.outputs.bottom_base_url }}" width="450"/> | <img src="${{ steps.publish.outputs.bottom_head_url }}" width="450"/> |
+          body-path: /tmp/comment.md
