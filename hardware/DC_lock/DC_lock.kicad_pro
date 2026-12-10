@@ -240,7 +240,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "1.0"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -488,7 +488,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "DC_normal_open.kicad_pro",
+    "filename": "DC_lock.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -656,15 +656,20 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "DC_normal_open.kicad_sch",
-        "name": "DC_normal_open",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "filename": "DC_lock.kicad_sch",
+        "name": "DC_lock",
+        "uuid": "a4c81e70-6b12-4d91-9e3c-1f20b34c5d61"
       }
     ],
-    "used_designators": "",
+    "used_designators": "J4,#PWR15-16,R4",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "a4c81e70-6b12-4d91-9e3c-1f20b34c5d61",
+      "DC_lock"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {

@@ -37,12 +37,9 @@ jobs:
           - board: main
             dir: hardware/main
             file: pcb
-          - board: DC_normal_open
-            dir: hardware/DC_normal_open
-            file: DC_normal_open
-          - board: DC_normal_close
-            dir: hardware/DC_normal_close
-            file: DC_normal_close
+          - board: DC_lock
+            dir: hardware/DC_lock
+            file: DC_lock
     env:
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       KIBOT_CONFIG: hardware/main/kibot.yaml
